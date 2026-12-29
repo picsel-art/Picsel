@@ -47,8 +47,11 @@ Les prix affichés viennent de la balance BMS (photos du 23/12/2026), pas des an
 | Tranches d'agneau marinées | 18,90 | 19,90 |
 | Escalope de dinde | 11,99 | 11,90 |
 
-## À vérifier avant diffusion
+## Points confirmés par le client
 
-* Bourguignon : affiché 14,90, le dernier chiffre est illisible sur la photo de caisse (14,90 ou 14,99).
-* Offres famille (3 kg de cuisses 12 €, 3 kg de pilons 13 €, 3 poulets PAC 21 €) : reprises des anciens écrans, absentes de la caisse.
-* Non affichés car illisibles ou sans unité claire : gigot raccourci, brochette kefta, saucisse kebab, cailles, tchicha, boudin blanc, poulet farci.
+* Bourguignon : 14,90 € le kilo.
+* Offres famille toujours valables : 3 kg de cuisses 12 €, 3 kg de pilons 13 €, 3 poulets PAC 21 €.
+
+## Non affichés
+
+Illisibles ou sans unité claire sur la caisse : gigot raccourci, brochette kefta, saucisse kebab, cailles, tchicha, boudin blanc, poulet farci.
