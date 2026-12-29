@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Boucherie de Cousinerie · Écran des prix</title>
+<style>
+@font-face{font-family:'Anton';src:url(__ANTON__) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Barlow Condensed';src:url(__BARLOW600__) format('woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'Barlow Condensed';src:url(__BARLOW700__) format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'Kaushan Script';src:url(__KAUSHAN__) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Cairo';src:url(__CAIRO__) format('woff2');font-weight:800;font-style:normal}
+
+:root{--noir:#141110;--rouge:#C8102E;--rouge2:#8E0A1F;--jaune:#FFC72C;--creme:#F7EFE2;--vert:#0E6B3B;--or:#E3B64A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--noir);color:var(--creme);font-family:'Barlow Condensed',sans-serif;-webkit-font-smoothing:antialiased}
+
+/* fond */
+#bg{position:absolute;inset:0;z-index:1}
+#glow{position:absolute;left:0;top:0;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,16,46,.46),rgba(200,16,46,.16) 52%,rgba(200,16,46,0))}
+#grain{position:absolute;inset:0;opacity:1}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6))}
+
+#slides{position:absolute;inset:0;z-index:2}
+.slide{position:absolute;inset:0}
+
+/* titres communs */
+.bgword{position:absolute;font-family:'Anton';font-size:600px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(247,239,226,.065);white-space:nowrap;text-transform:uppercase;letter-spacing:8px}
+.tmask{position:absolute;left:84px;top:118px;overflow:hidden;padding:0 12px 0 6px}
+.title{display:inline-block;font-family:'Anton';font-size:190px;line-height:1.1;white-space:nowrap;text-transform:uppercase;color:var(--creme)}
+.title span{display:inline-block;will-change:transform}
+.script{position:absolute;font-family:'Kaushan Script';font-size:86px;line-height:1.3;color:var(--jaune);white-space:nowrap;transform:rotate(-4deg);transform-origin:0 50%;text-shadow:0 5px 0 rgba(0,0,0,.35);padding:0 10px}
+
+/* vedette */
+.hero{position:absolute;left:430px;top:700px;width:0;height:0}
+.hz{position:absolute;left:0;top:0;width:0;height:0}
+.ring{position:absolute;left:-270px;top:-270px;width:540px;height:540px;overflow:visible}
+.ringtxt{font-family:'Anton';font-size:25px;letter-spacing:3px;fill:var(--jaune)}
+.disc{position:absolute;left:-218px;top:-218px;width:436px;height:436px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#E3203F,#C8102E 52%,#930B22);box-shadow:0 34px 70px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.disc::after{content:'';position:absolute;inset:15px;border-radius:50%;border:3px dashed rgba(247,239,226,.42);pointer-events:none}
+.nm{overflow:hidden;padding:0 6px}
+.h-name{display:inline-block;font-family:'Anton';font-size:62px;line-height:1.12;text-transform:uppercase;white-space:nowrap;color:var(--creme)}
+.h-price{display:flex;align-items:flex-start;font-family:'Anton';font-size:150px;color:var(--jaune);margin-top:-4px}
+.dg{position:relative;display:inline-block;overflow:hidden;height:1.12em;line-height:1.12em}
+.dg-w{visibility:hidden}
+.dg-col{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.dg-col i{display:block;font-style:normal;height:1.12em;line-height:1.12em;text-align:center}
+.dc{display:inline-block;line-height:1.12em}
+.h-unit{display:flex;flex-direction:column;align-items:flex-start;margin:28px 0 0 10px;line-height:1}
+.h-unit b{font-family:'Anton';font-weight:400;font-size:52px;color:var(--jaune)}
+.h-unit small{font-family:'Barlow Condensed';font-weight:700;font-size:32px;color:var(--creme);margin-top:4px}
+.h-detail{font-family:'Kaushan Script';font-size:40px;line-height:1.1;color:var(--creme);margin-top:-6px}
+.h-photo{position:absolute;left:-340px;top:-300px;width:640px;height:420px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.has-photo .hz{left:165px;top:72px}
+
+/* liste */
+.list{position:absolute;left:880px;top:178px;width:950px}
+.row{position:absolute;left:0;width:950px;height:84px;display:flex;align-items:center}
+.r-name{flex:0 0 auto;font-family:'Barlow Condensed';font-weight:600;font-size:54px;line-height:1;white-space:nowrap;color:var(--creme)}
+.r-lead{flex:1 1 auto;height:0;border-bottom:4px dotted rgba(247,239,226,.24);margin:20px 22px 0}
+.r-tag{flex:0 0 232px;height:74px;position:relative;overflow:hidden;background:var(--jaune);color:var(--noir);clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 50%);display:flex;align-items:center;justify-content:flex-end;padding-right:16px;transform-origin:100% 50%}
+.r-tag::before{content:'';position:absolute;left:19px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--noir)}
+.r-price{font-family:'Anton';font-size:52px;line-height:1}
+.r-unit{display:flex;flex-direction:column;align-items:flex-start;margin-left:7px;line-height:1}
+.r-unit b{font-family:'Anton';font-weight:400;font-size:25px}
+.r-unit small{font-family:'Barlow Condensed';font-weight:700;font-size:20px}
+.glint{position:absolute;top:-20px;bottom:-20px;left:0;width:64px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.8),rgba(255,255,255,0));transform:translateX(-140px) skewX(-20deg)}
+
+/* intro */
+.i-script{position:absolute;left:0;top:150px;width:1920px;text-align:center;font-family:'Kaushan Script';font-size:112px;line-height:1.3;color:var(--jaune);text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.i-m1,.i-m2{position:absolute;left:0;width:1920px;text-align:center;overflow:hidden}
+.i-m1{top:300px}
+.i-m2{top:568px}
+.i-l1,.i-l2{display:inline-block;font-family:'Anton';font-size:220px;line-height:1.1;white-space:nowrap;text-transform:uppercase}
+.i-l1 span,.i-l2 span{display:inline-block}
+.i-band{position:absolute;top:574px;height:232px;background:var(--rouge);transform-origin:0 50%;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.i-band::after{content:'';position:absolute;left:0;right:0;bottom:-14px;height:8px;background:var(--jaune)}
+.i-pills{position:absolute;left:0;top:862px;width:1920px;text-align:center;font-family:'Barlow Condensed';font-weight:700;font-size:48px;letter-spacing:10px;text-transform:uppercase}
+.i-pills b{color:var(--jaune);margin:0 26px}
+
+/* offres */
+.o-script{position:absolute;left:96px;top:100px;font-family:'Kaushan Script';font-size:84px;line-height:1.3;color:var(--jaune);white-space:nowrap;transform:rotate(-4deg);transform-origin:0 50%;text-shadow:0 5px 0 rgba(0,0,0,.35);padding:0 10px}
+.tmask.o{top:178px}
+.tmask.o .title{font-size:170px}
+.card{position:absolute;top:500px;width:520px;height:430px;background:var(--creme);border-radius:24px;color:var(--noir);padding:40px 44px;box-shadow:0 34px 70px rgba(0,0,0,.45)}
+.c-qty{font-family:'Anton';font-size:160px;line-height:1;color:var(--rouge)}
+.c-what{font-family:'Barlow Condensed';font-weight:700;font-size:52px;line-height:1.02;margin-top:16px;text-transform:uppercase;text-wrap:balance;max-width:400px}
+.c-unit{position:absolute;left:44px;bottom:36px;font-family:'Barlow Condensed';font-weight:700;font-size:36px;color:#7A6B60}
+.burst{position:absolute;right:-62px;top:-100px;width:232px;height:232px}
+.burst svg{position:absolute;inset:0;width:100%;height:100%}
+.bp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Anton';font-size:92px;line-height:1;color:var(--noir)}
+.bp small{font-size:56px;margin-left:6px;margin-top:-20px}
+
+/* habillage fixe */
+#wipe{position:absolute;left:0;top:0;width:2600px;height:1080px;background:var(--rouge);z-index:3;visibility:hidden}
+#wipe::before,#wipe::after{content:'';position:absolute;top:0;bottom:0;width:46px;background:var(--jaune)}
+#wipe::before{left:0}
+#wipe::after{right:0}
+#chrome{position:absolute;inset:0;z-index:4;pointer-events:none}
+#brand{position:absolute;left:90px;top:36px;display:flex;align-items:center;gap:18px;font-family:'Anton';font-size:34px;letter-spacing:4px;text-transform:uppercase;white-space:nowrap}
+#brand i{display:block;width:14px;height:14px;background:var(--rouge);transform:rotate(45deg)}
+#nav{position:absolute;left:760px;top:42px;display:flex;gap:36px;font-family:'Barlow Condensed';font-weight:700;font-size:28px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap}
+#nav span{color:rgba(247,239,226,.42)}
+#nav span.on{color:var(--jaune)}
+#navbar{position:absolute;top:86px;left:0;height:5px;border-radius:3px;background:var(--jaune)}
+#halal{position:absolute;left:1724px;top:16px;width:158px;height:158px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+#prog{position:absolute;left:0;top:984px;width:1920px;height:6px;background:rgba(247,239,226,.08)}
+#prog i{display:block;height:100%;width:0;background:var(--jaune)}
+#band{position:absolute;left:0;top:990px;width:1920px;height:90px;background:var(--rouge);overflow:hidden}
+#ticker{position:absolute;left:0;top:0;height:90px;display:flex;align-items:center;white-space:nowrap;font-family:'Anton';font-size:38px;letter-spacing:3px;text-transform:uppercase;will-change:transform}
+#ticker em{font-style:normal;color:var(--jaune);margin:0 34px}
+#band-label{position:absolute;left:0;top:0;height:90px;padding:0 54px 0 90px;display:flex;align-items:center;background:var(--jaune);color:var(--noir);font-family:'Anton';font-size:36px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"><div id="glow"></div><div id="grain"></div><div id="vig"></div></div>
+  <div id="slides"></div>
+  <div id="wipe"></div>
+  <div id="chrome">
+    <div id="brand"><i></i><span id="brand-txt"></span></div>
+    <div id="nav"></div>
+    <div id="navbar"></div>
+    <svg id="halal" viewBox="0 0 158 158">
+      <circle cx="79" cy="79" r="77" fill="#E3B64A"/>
+      <circle cx="79" cy="79" r="70" fill="#0E6B3B"/>
+      <circle cx="79" cy="79" r="62" fill="none" stroke="#E3B64A" stroke-width="1.6" stroke-dasharray="3 4"/>
+      <text x="79" y="84" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="52" fill="#E3B64A">حلال</text>
+      <text x="79" y="117" text-anchor="middle" font-family="Anton" font-size="25" letter-spacing="3" fill="#F7EFE2">HALAL</text>
+    </svg>
+    <div id="prog"><i></i></div>
+    <div id="band"><div id="ticker"></div><div id="band-label"></div></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   PRIX ET CONTENUS : c'est la seule partie à modifier.
+   Prix en euros au kilo, écrits avec une virgule, entre apostrophes.
+   duree = secondes d'affichage de l'écran.
+   Photo détourée facultative pour la vedette : photo:'photos/entrecote.png'
+   (PNG transparent posé à côté de ce fichier).
+   ===================================================================== */
+const DATA = {
+  boutique: 'La Boucherie de Cousinerie',
+  bandeau: 'Prix au kilo TTC',
+  defilant: ['Viande halal', 'Merguez maison', 'Cordon bleu fait maison', 'Brochettes prêtes à griller', 'Offres famille sur la volaille'],
+  ecrans: [
+    { type:'intro', duree:6, script:'Bienvenue à', ligne1:'La Boucherie', ligne2:'de Cousinerie', mots:['Viandes','Volailles','Fait maison'] },
+
+    { type:'liste', duree:10, menu:'Bœuf', titre:'Bœuf', script:'à griller',
+      vedette:{ nom:'Entrecôte', prix:'19,90' },
+      produits:[ ['Filet de bœuf','34,90'], ['Côte de bœuf marinée','20,90'], ['Côte à l\'os','19,90'], ['Rumsteck','18,90'],
+                 ['Merlan de bœuf','18,90'], ['Faux filet','17,90'], ['Bifteck extra','17,90'], ['Poire de bœuf','15,90'] ] },
+
+    { type:'liste', duree:10, menu:'Bœuf', titre:'Bœuf', script:'à mijoter',
+      vedette:{ nom:'Viande hachée', prix:'13,90' },
+      produits:[ ['Steak haché','18,90'], ['Émincé de bœuf','18,90'], ['Rôti de bœuf','17,90'], ['Paleron','15,90'],
+                 ['Bourguignon','14,90'], ['Jarret avec os','12,90'], ['Plat de côte','12,90'], ['Queue de bœuf','12,90'] ] },
+
+    { type:'liste', duree:10, menu:'Veau', titre:'Veau', script:'tendre et fondant',
+      vedette:{ nom:'Filet mignon', prix:'24,90' },
+      produits:[ ['Foie de veau','20,99'], ['Rôti de veau','19,90'], ['Côte de veau','18,99'], ['Noix de veau','18,90'],
+                 ['Jarret sans os','17,90'], ['Escalope de veau','13,90'], ['Blanquette','13,90'], ['Épaule de veau','13,90'] ] },
+
+    { type:'liste', duree:10, menu:'Agneau', titre:'Agneau', script:'à rôtir ou mijoter',
+      vedette:{ nom:'Côtelettes', prix:'18,90' },
+      produits:[ ['Souris d\'agneau','19,90'], ['Tranches marinées','19,90'], ['Gigot entier','18,90'], ['Tranche de gigot','18,90'],
+                 ['Épaule d\'agneau','17,90'], ['Collier d\'agneau','15,99'], ['Côte filet','13,90'], ['Poitrine d\'agneau','12,90'] ] },
+
+    { type:'liste', duree:10, menu:'Volaille', titre:'Volaille', script:'à petits prix',
+      vedette:{ nom:'Poulet PAC', prix:'4,75', detail:'prêt à cuire' },
+      produits:[ ['Rôti de dinde','12,90'], ['Escalope de dinde','11,90'], ['Filet de poulet','10,90'], ['Lapin','10,90'],
+                 ['Poulet fermier','8,90'], ['Pilons de poulet','4,90'], ['Ailes de poulet','4,90'], ['Cuisses de poulet','4,75'] ] },
+
+    { type:'offres', duree:8, menu:'Offres', titre:'Offres famille', script:'les bons plans', fond:'Promo',
+      offres:[ { qte:'3 kg', quoi:'de cuisses de poulet', soit:'soit 4,00 € le kg', prix:'12' },
+               { qte:'3 kg', quoi:'de pilons de poulet', soit:'soit 4,33 € le kg', prix:'13' },
+               { qte:'3', quoi:'poulets prêts à cuire', soit:'soit 7,00 € le poulet', prix:'21' } ] },
+
+    { type:'liste', duree:10, menu:'Grillades', titre:'Grillades', script:'brochettes et marinades',
+      vedette:{ nom:'Filet de poulet', prix:'13,90', detail:'mariné' },
+      produits:[ ['Brochette d\'agneau','22,90'], ['Brochette de veau','20,90'], ['Brochette de bœuf','19,90'], ['Brochette de poulet','15,90'],
+                 ['Émincé de poulet mariné','13,90'], ['Ailes marinées','9,90'], ['Pilons marinés','9,90'], ['Cuisses marinées','9,90'] ] },
+
+    { type:'liste', duree:10, menu:'Maison', titre:'Fait maison', script:'nos préparations',
+      vedette:{ nom:'Merguez', prix:'11,90', detail:'douce ou piquante' },
+      produits:[ ['Filet américain','18,90'], ['Cordon bleu','17,90'], ['Paupiette de veau','15,90'], ['Kefta','14,90'],
+                 ['Saucisse de poulet','13,90'], ['Saucisse de veau','13,90'], ['Paupiette de volaille','13,90'], ['Saucisse à l\'échalote','11,90'] ] }
+  ]
+};
+</script>
+
+<script>
+(function(){
+'use strict';
+const W=1920,H=1080;
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function bez(x1,y1,x2,y2){return function(x){if(x<=0)return 0;if(x>=1)return 1;let lo=0,hi=1,u=x;for(let i=0;i<32;i++){u=(lo+hi)/2;const cx=3*x1*u*(1-u)*(1-u)+3*x2*u*u*(1-u)+u*u*u;if(cx<x)lo=u;else hi=u;}return 3*y1*u*(1-u)*(1-u)+3*y2*u*u*(1-u)+u*u*u;};}
+const eOut=bez(.16,1,.3,1), eIO=bez(.75,0,.15,1), eIn=bez(.55,0,.8,.3);
+const eBack=x=>{if(x<=0)return 0;if(x>=1)return 1;const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const bump=(t,a,d)=>Math.sin(Math.PI*seg(t,a,a+d));
+const sweep=(t,a,d)=>(t<a||t>a+d)?null:(t-a)/d;
+const letters=txt=>Array.from(txt).map(c=>c===' '?'<span>&nbsp;</span>':'<span>'+esc(c)+'</span>').join('');
+function digits(str){return Array.from(String(str)).map(c=>{if(/\d/.test(c)){let col='';for(let i=0;i<20;i++)col+='<i>'+(i%10)+'</i>';return '<span class="dg" data-d="'+c+'"><span class="dg-w">'+c+'</span><span class="dg-col">'+col+'</span></span>';}return '<span class="dc">'+esc(c)+'</span>';}).join('');}
+function star(){const p=[],n=18;for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,r=i%2?107:126;p.push((128+r*Math.cos(a)).toFixed(1)+','+(128+r*Math.sin(a)).toFixed(1));}
+  return '<svg viewBox="0 0 256 256"><polygon points="'+p.join(' ')+'" fill="#FFC72C"/><circle cx="128" cy="128" r="92" fill="none" stroke="#141110" stroke-width="2.2" stroke-dasharray="4 7" opacity=".55"/></svg>';}
+function fitFont(e,maxW,max,min){let f=max;e.style.fontSize=f+'px';while(e.offsetWidth>maxW&&f>min){f-=2;e.style.fontSize=f+'px';}return f;}
+
+const stage=$('#stage'), slidesEl=$('#slides'), wipe=$('#wipe');
+const menus=[];
+DATA.ecrans.forEach(d=>{if(d.menu&&menus.indexOf(d.menu)<0)menus.push(d.menu);});
+
+/* ---------- construction ---------- */
+const S=[];let acc=0;
+DATA.ecrans.forEach((d,k)=>{
+  const s={d,k,start:acc,dur:d.duree,nav:d.menu?menus.indexOf(d.menu):-1};acc+=d.duree;
+  s.root=document.createElement('div');s.root.className='slide '+d.type;slidesEl.appendChild(s.root);
+  if(d.type==='intro')buildIntro(s);else if(d.type==='offres')buildOffres(s);else buildListe(s);
+  S.push(s);
+});
+const LOOP=acc;
+
+function buildListe(s){
+  const d=s.d,r=s.root,v=d.vedette;
+  const ring=('Le choix du boucher  •  ').repeat(4).toUpperCase();
+  r.innerHTML=
+   '<div class="bgword" style="left:760px;top:300px">'+esc(d.titre)+'</div>'+
+   '<div class="tmask"><div class="title">'+letters(d.titre)+'</div></div>'+
+   '<div class="script">'+esc(d.script||'')+'</div>'+
+   '<div class="hero'+(v.photo?' has-photo':'')+'">'+
+     (v.photo?'<img class="h-photo" src="'+esc(v.photo)+'" alt="" onerror="this.parentNode.classList.remove(\'has-photo\');this.remove()">':'')+
+     '<div class="hz"><svg class="ring" viewBox="0 0 540 540"><defs><path id="rp'+s.k+'" d="M270,270 m-246,0 a246,246 0 1,1 492,0 a246,246 0 1,1 -492,0"/></defs>'+
+       '<text class="ringtxt"><textPath href="#rp'+s.k+'" textLength="1545" lengthAdjust="spacing">'+esc(ring)+'</textPath></text></svg>'+
+     '<div class="disc"><div class="nm"><div class="h-name">'+esc(v.nom)+'</div></div>'+
+       '<div class="h-price">'+digits(v.prix)+'<div class="h-unit"><b>€</b><small>/kg</small></div></div>'+
+       (v.detail?'<div class="h-detail">'+esc(v.detail)+'</div>':'')+
+     '</div></div></div>'+
+   '<div class="list">'+d.produits.map((p,i)=>'<div class="row" style="top:'+(i*95)+'px"><div class="r-name">'+esc(p[0])+'</div><div class="r-lead"></div>'+
+     '<div class="r-tag"><span class="r-price">'+esc(p[1])+'</span><span class="r-unit"><b>€</b><small>/kg</small></span><i class="glint"></i></div></div>').join('')+'</div>';
+  s.e={bgword:$('.bgword',r),tmask:$('.tmask',r),title:$('.title',r),L:$$('.title span',r),script:$('.script',r),hz:$('.hz',r),ring:$('.ring',r),
+    name:$('.h-name',r),cols:$$('.dg-col',r),dc:$$('.h-price .dc',r),unit:$('.h-unit',r),detail:$('.h-detail',r),photo:$('.h-photo',r),
+    rows:$$('.row',r)};
+  s.e.tags=s.e.rows.map(x=>$('.r-tag',x));s.e.glints=s.e.rows.map(x=>$('.glint',x));s.e.names=s.e.rows.map(x=>$('.r-name',x));
+}
+function buildIntro(s){
+  const d=s.d,r=s.root;
+  r.innerHTML='<div class="i-script">'+esc(d.script)+'</div><div class="i-m1"><div class="i-l1">'+letters(d.ligne1)+'</div></div>'+
+    '<div class="i-band"></div><div class="i-m2"><div class="i-l2">'+letters(d.ligne2)+'</div></div>'+
+    '<div class="i-pills">'+d.mots.map(esc).join('<b>•</b>')+'</div>';
+  s.e={script:$('.i-script',r),m1:$('.i-m1',r),m2:$('.i-m2',r),l1:$('.i-l1',r),l2:$('.i-l2',r),L1:$$('.i-l1 span',r),L2:$$('.i-l2 span',r),band:$('.i-band',r),pills:$('.i-pills',r)};
+}
+function buildOffres(s){
+  const d=s.d,r=s.root;
+  r.innerHTML='<div class="bgword" style="left:520px;top:380px">'+esc(d.fond||'')+'</div>'+
+    '<div class="o-script">'+esc(d.script)+'</div><div class="tmask o"><div class="title">'+letters(d.titre)+'</div></div>'+
+    d.offres.map((o,i)=>'<div class="card" style="left:'+(110+i*590)+'px"><div class="c-qty">'+esc(o.qte)+'</div><div class="c-what">'+esc(o.quoi)+'</div>'+
+      '<div class="c-unit">'+esc(o.soit)+'</div><div class="burst">'+star()+'<div class="bp">'+esc(o.prix)+'<small>€</small></div></div></div>').join('');
+  s.e={bgword:$('.bgword',r),title:$('.title',r),L:$$('.title span',r),script:$('.o-script',r),cards:$$('.card',r),bursts:$$('.burst',r)};
+  s.e.stars=s.e.bursts.map(b=>$('svg',b));s.e.bps=s.e.bursts.map(b=>$('.bp',b));
+}
+
+/* habillage */
+$('#brand-txt').textContent=DATA.boutique;
+$('#band-label').textContent=DATA.bandeau;
+const nav=$('#nav');nav.innerHTML=menus.map(m=>'<span>'+esc(m)+'</span>').join('');
+const navItems=$$('span',nav), navbar=$('#navbar'), prog=$('#prog i'), ticker=$('#ticker'), brand=$('#brand'), glow=$('#glow'), grain=$('#grain');
+const tickUnit=DATA.defilant.map(x=>esc(x)+'<em>•</em>').join('');
+ticker.innerHTML=('<span>'+tickUnit+'</span>').repeat(6);
+
+/* grain : 4 tuiles de bruit */
+const tiles=[];for(let k=0;k<4;k++){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),im=g.createImageData(256,256);
+  let seed=1234+k*977;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  for(let i=0;i<im.data.length;i+=4){const v=rnd()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=16;}g.putImageData(im,0,0);tiles.push('url('+c.toDataURL()+')');}
+
+/* ---------- mesures après chargement des polices ---------- */
+let tickU=0,tickN=1,navPos=[];
+function measure(){
+  S.forEach(s=>{const e=s.e,d=s.d;
+    if(d.type==='liste'){
+      fitFont(e.title,720,190,120);
+      const tw=e.title.offsetWidth,th=e.title.offsetHeight;
+      fitFont(e.script,600,80,52);
+      const sw=e.script.offsetWidth;
+      e.script.style.left=clamp(90+tw-sw*0.5,110,826-sw)+'px';
+      e.script.style.top=(118+th*0.88)+'px';
+      fitFont(e.name,330,62,36);
+      e.names.forEach(n=>fitFont(n,620,54,38));
+      e.cols.forEach((c,j)=>{c._lh=c.parentNode.offsetHeight;const dd=+c.parentNode.dataset.d;c._a=(j*3+1)%10;c._b=10+dd;});
+    } else if(d.type==='intro'){
+      fitFont(e.l1,1720,220,120);fitFont(e.l2,1600,220,120);
+      const w=e.l2.offsetWidth+170;e.band.style.width=w+'px';e.band.style.left=((W-w)/2)+'px';
+    } else {
+      fitFont(e.title,1560,170,110);
+    }
+  });
+  tickU=ticker.firstChild.offsetWidth;tickN=Math.max(1,Math.round(LOOP*72/tickU));
+  navPos=navItems.map(n=>({x:nav.offsetLeft+n.offsetLeft,w:n.offsetWidth}));
+}
+
+/* ---------- animation ---------- */
+const B=S.map(s=>s.start).concat([LOOP]);
+function animWipe(t){
+  let d=1e9;B.forEach(b=>{const x=t-b;if(Math.abs(x)<Math.abs(d))d=x;});
+  if(d<-.55||d>.55){wipe.style.visibility='hidden';return;}
+  wipe.style.visibility='visible';
+  let x;if(d<-.05)x=lerp(2260,-340,eIO((d+.55)/.5));else if(d<=.05)x=-340;else x=lerp(-340,-2960,eIO((d-.05)/.5));
+  wipe.style.transform='translateX('+x.toFixed(1)+'px) skewX(-12deg)';
+}
+function exitP(lt,D){return eIn(seg(lt,D-.75,D-.12));}
+
+function animListe(s,lt,t){
+  const e=s.e,D=s.dur,X=exitP(lt,D);
+  e.bgword.style.transform='translateX('+lerp(140,-140,lt/D).toFixed(1)+'px)';
+  e.L.forEach((L,i)=>{const p=eOut(seg(lt,.2+i*.06,.9+i*.06));L.style.transform='translateY('+((1-p)*112).toFixed(2)+'%)';});
+  e.tmask.style.opacity=1-X;
+  const ps=eOut(seg(lt,.6,1.35));e.script.style.clipPath='inset(-40% '+(100-ps*100).toFixed(2)+'% -40% -8%)';e.script.style.opacity=1-X;
+  const pd=eBack(seg(lt,.3,1.15)),pulse=bump(lt,4.6,.7)+bump(lt,7.7,.7);
+  e.hz.style.transform='scale('+(pd*(1+.05*pulse)*(1-.12*X)*(e.photo&&e.photo.isConnected?.64:1)).toFixed(4)+')';e.hz.style.opacity=(1-X).toFixed(3);
+  e.ring.style.transform='rotate('+((t/LOOP)*360*4).toFixed(2)+'deg)';e.ring.style.opacity=seg(lt,.7,1.4).toFixed(3);
+  const pn=eOut(seg(lt,.75,1.4));e.name.style.transform='translateY('+((1-pn)*115).toFixed(2)+'%)';
+  e.cols.forEach((c,j)=>{const a=.72+j*.09,p=eOut(seg(lt,a,a+.85));c.style.transform='translate(-50%,'+(-lerp(c._a,c._b,p)*c._lh).toFixed(1)+'px)';c.parentNode.style.opacity=seg(lt,a,a+.08).toFixed(3);});
+  e.unit.style.opacity=seg(lt,1.45,1.85).toFixed(3);e.dc.forEach(c=>c.style.opacity=seg(lt,.72,.9).toFixed(3));
+  if(e.detail){const p=eOut(seg(lt,1.7,2.3));e.detail.style.opacity=p;e.detail.style.transform='translateY('+((1-p)*24).toFixed(1)+'px)';}
+  if(e.photo){const p=eOut(seg(lt,.25,1.1));e.photo.style.opacity=p*(1-X);e.photo.style.transform='translateY('+((1-p)*60).toFixed(1)+'px) scale('+(.92+.08*p+.012*Math.sin(lt*1.3)).toFixed(4)+')';}
+  e.rows.forEach((R,i)=>{
+    const p=eOut(seg(lt,.45+i*.085,1.2+i*.085)),xe=eIn(seg(lt,D-.8+i*.035,D-.38+i*.035));
+    R.style.transform='translateX('+((1-p)*150-xe*90).toFixed(1)+'px)';R.style.opacity=Math.min(p,1-xe).toFixed(3);
+    const pt=eBack(seg(lt,.75+i*.085,1.3+i*.085));e.tags[i].style.transform='scale('+(.35+.65*pt).toFixed(4)+')';
+    let g=sweep(lt,3.3+i*.11,.55);if(g===null)g=sweep(lt,6.9+i*.11,.55);
+    e.glints[i].style.transform='translateX('+(g===null?-140:lerp(-90,320,eIO(g))).toFixed(1)+'px) skewX(-20deg)';
+  });
+}
+function animIntro(s,lt){
+  const e=s.e,D=s.dur,X=exitP(lt,D);
+  const ps=eOut(seg(lt,.35,1.15));e.script.style.clipPath='inset(-40% '+(100-ps*100).toFixed(2)+'% -40% -2%)';e.script.style.opacity=1-X;
+  e.L1.forEach((L,i)=>{const p=eOut(seg(lt,.45+i*.045,1.15+i*.045));L.style.transform='translateY('+((1-p)*112).toFixed(2)+'%)';});
+  const pb=eOut(seg(lt,1.0,1.65)),pulse=bump(lt,3.6,.6);
+  e.band.style.transform='skewX(-8deg) scaleX('+pb.toFixed(4)+') scaleY('+(1+.03*pulse).toFixed(4)+')';
+  e.L2.forEach((L,i)=>{const p=eOut(seg(lt,1.25+i*.04,1.95+i*.04));L.style.transform='translateY('+((1-p)*112).toFixed(2)+'%)';});
+  const pp=eOut(seg(lt,2.1,2.8));e.pills.style.opacity=(pp*(1-X)).toFixed(3);e.pills.style.transform='translateY('+((1-pp)*34).toFixed(1)+'px)';
+  [e.m1,e.m2,e.band].forEach(x=>x.style.opacity=(1-X).toFixed(3));
+  e.m1.style.transform=e.m2.style.transform='scale('+(1+.03*lt/D).toFixed(4)+')';
+}
+const ROT=[-3,1.5,-2];
+function animOffres(s,lt,t){
+  const e=s.e,D=s.dur,X=exitP(lt,D);
+  e.bgword.style.transform='translateX('+lerp(120,-120,lt/D).toFixed(1)+'px)';
+  const ps=eOut(seg(lt,.3,1.0));e.script.style.clipPath='inset(-40% '+(100-ps*100).toFixed(2)+'% -40% -8%)';e.script.style.opacity=1-X;
+  e.L.forEach((L,i)=>{const p=eOut(seg(lt,.35+i*.04,1.05+i*.04));L.style.transform='translateY('+((1-p)*112).toFixed(2)+'%)';});
+  e.title.style.opacity=1-X;
+  e.cards.forEach((c,k)=>{const p=eBack(seg(lt,.6+k*.16,1.4+k*.16)),po=seg(lt,.6+k*.16,.95+k*.16),xe=eIn(seg(lt,D-.75+k*.06,D-.3+k*.06));
+    c.style.transform='translateY('+((1-p)*140+xe*60).toFixed(1)+'px) rotate('+lerp(-12,ROT[k],p).toFixed(2)+'deg)';c.style.opacity=Math.min(po,1-xe).toFixed(3);
+    const pb=eBack(seg(lt,1.2+k*.16,1.8+k*.16)),pul=bump(lt,3.4+k*.28,.5)+bump(lt,5.6+k*.28,.5);
+    e.bps[k].style.transform='scale('+(pb*(1+.1*pul)).toFixed(4)+')';
+    e.stars[k].style.transform='scale('+(pb*(1+.1*pul)).toFixed(4)+') rotate('+((t/LOOP)*360*6+k*20).toFixed(2)+'deg)';
+  });
+}
+let prevType=null;
+function animChrome(t,s,lt,ai){
+  prog.style.width=(lt/s.dur*100).toFixed(3)+'%';
+  const prev=S[(ai-1+S.length)%S.length];
+  let a=1;if(s.d.type==='intro')a=1-seg(lt,.05,.45);else if(prev.d.type==='intro')a=seg(lt,.05,.45);
+  brand.style.opacity=nav.style.opacity=a.toFixed(3);
+  const cur=s.nav,pv=prev.nav;
+  navItems.forEach((n,i)=>n.className=(i===cur&&lt>.3)?'on':'');
+  if(cur<0){navbar.style.opacity=(a).toFixed(3);const P=navPos[pv]||navPos[0];navbar.style.left=P.x+'px';navbar.style.width=P.w+'px';}
+  else{const P1=navPos[cur],P0=pv<0?P1:navPos[pv],p=eIO(seg(lt,.15,.75));
+    navbar.style.left=lerp(P0.x,P1.x,p).toFixed(1)+'px';navbar.style.width=lerp(P0.w,P1.w,p).toFixed(1)+'px';navbar.style.opacity=(pv<0?a:1).toFixed(3);}
+  const off=((t/LOOP)*tickN*tickU)%tickU;ticker.style.transform='translateX('+(-off).toFixed(1)+'px)';
+}
+function animBg(t,s){
+  const c=s.d.type==='liste'?[430,700]:s.d.type==='intro'?[960,560]:[960,720];
+  const sc=1+.06*Math.sin(2*Math.PI*t*7/LOOP);
+  glow.style.transform='translate('+(c[0]-750)+'px,'+(c[1]-750)+'px) scale('+sc.toFixed(4)+')';
+  if(!grain.style.backgroundImage)grain.style.backgroundImage=tiles[0];
+}
+function renderAt(tt){
+  const t=((tt%LOOP)+LOOP)%LOOP;
+  let ai=S.length-1;for(let i=0;i<S.length;i++){if(t<S[i].start+S[i].dur){ai=i;break;}}
+  const s=S[ai],lt=t-s.start;
+  S.forEach((x,i)=>{x.root.style.display=i===ai?'block':'none';});
+  if(s.d.type==='liste')animListe(s,lt,t);else if(s.d.type==='intro')animIntro(s,lt,t);else animOffres(s,lt,t);
+  animWipe(t);animChrome(t,s,lt,ai);animBg(t,s,lt);
+}
+
+function fitStage(){const sc=Math.min(innerWidth/W,innerHeight/H);stage.style.transform='translate('+((innerWidth-W*sc)/2)+'px,'+((innerHeight-H*sc)/2)+'px) scale('+sc+')';}
+addEventListener('resize',fitStage);fitStage();
+
+const fams=['400 50px Anton','600 50px "Barlow Condensed"','700 50px "Barlow Condensed"','400 50px "Kaushan Script"','800 50px Cairo'];
+const imgs=$$('img',stage).map(im=>new Promise(r=>{if(im.complete)r();else{im.addEventListener('load',r);im.addEventListener('error',r);}}));
+Promise.all(fams.map(f=>document.fonts.load(f,'Aàé€œ'+(f.indexOf('Cairo')>0?'حلال':''))).concat(imgs)).then(()=>document.fonts.ready).then(()=>{
+  measure();
+  window.renderAt=renderAt;window.LOOP=LOOP;
+  const q=new URLSearchParams(location.search);
+  if(q.has('t'))renderAt(parseFloat(q.get('t')));
+  else if(!q.has('manual')){const t0=performance.now();const loop=now=>{renderAt((now-t0)/1000);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+  else renderAt(0);
+  window.__ready=true;
+});
+})();
+</script>
+</body>
+</html>
