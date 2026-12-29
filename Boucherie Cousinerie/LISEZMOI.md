@@ -1,12 +1,12 @@
-# Écran des prix · La Boucherie de Cousinerie
+# Écran des prix · Boucherie La Cousinerie
 
-Boucle animée de 84 secondes pour l'écran du magasin : accueil, bœuf à griller, bœuf à mijoter, veau, agneau, volaille, offres famille, grillades, fait maison.
+Boucle animée de 84 secondes pour l'écran du magasin : accueil avec le logo, bœuf à griller, bœuf à mijoter, veau, agneau, volaille, offres famille, grillades, fait maison.
 
 ## Fichiers
 
 * `export/ecran-prix-boucherie-1080p30.mp4` : la vidéo à mettre sur une clé USB branchée sur la TV, lecture en mode répétition. 1920 × 1080, 30 i/s, H.264, la fin raccorde avec le début.
-* `ecran-prix.html` : la même boucle en page autonome (polices incluses, marche hors ligne). À ouvrir dans Chrome en plein écran (F11) sur un mini PC ou une clé HDMI.
-* `src/` : gabarit, polices (licence OFL) et scripts de fabrication.
+* `ecran-prix.html` : la même boucle en page autonome (polices, logo et photos inclus, marche hors ligne). À ouvrir dans Chrome en plein écran (F11) sur un mini PC ou une clé HDMI.
+* `src/` : gabarit, polices (licence OFL), logo détouré (`assets/`), photos produits (`photos/`) et scripts de fabrication.
 
 ## Changer un prix
 
@@ -17,15 +17,17 @@ Boucle animée de 84 secondes pour l'écran du magasin : accueil, bœuf à grill
 
 Chaque écran garde 8 produits au maximum pour rester lisible à 4 mètres. Les noms trop longs se réduisent seuls.
 
-## Ajouter une photo détourée
+## Logo et photos
 
-Poser un PNG transparent dans un dossier `photos/` à côté de `ecran-prix.html`, puis l'indiquer sur la vedette :
+* Logo : découpé en morceaux transparents depuis le fichier « vous souhaite la bienvenue » (dossier `src/assets/`). Pour une version encore plus nette, remplacer ces PNG par un export du logo vectoriel aux mêmes noms.
+* Photos produits : une par écran, générées par IA dans Figma puis détourées (dossier `src/photos/`, format WebP transparent). Ce sont des photos d'illustration, pas les produits du magasin.
+* Pour remplacer une photo par une vraie photo du comptoir : la détourer sur fond transparent, l'enregistrer dans `src/photos/` sous le même nom, puis refaire les étapes 3 et 4 ci dessus.
 
 ```js
-vedette:{ nom:'Entrecôte', prix:'19,90', photo:'photos/entrecote.png' }
+vedette:{ nom:'Entrecôte', prix:'19,90', photo:'photos/entrecote.webp' }
 ```
 
-Le disque prix devient alors une pastille posée sur la photo. Si le fichier manque, l'écran revient au disque seul.
+Sans photo indiquée, l'écran revient au grand disque prix seul.
 
 ## Prix corrigés par rapport aux anciens écrans rouges
 

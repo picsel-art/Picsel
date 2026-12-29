@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La Boucherie de Cousinerie · Écran des prix</title>
+<title>Boucherie La Cousinerie · Écran des prix</title>
 <style>
 @font-face{font-family:'Anton';src:url(__ANTON__) format('woff2');font-weight:400;font-style:normal}
 @font-face{font-family:'Barlow Condensed';src:url(__BARLOW600__) format('woff2');font-weight:600;font-style:normal}
@@ -51,8 +51,8 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
 .h-unit b{font-family:'Anton';font-weight:400;font-size:52px;color:var(--jaune)}
 .h-unit small{font-family:'Barlow Condensed';font-weight:700;font-size:32px;color:var(--creme);margin-top:4px}
 .h-detail{font-family:'Kaushan Script';font-size:40px;line-height:1.1;color:var(--creme);margin-top:-6px}
-.h-photo{position:absolute;left:-340px;top:-300px;width:640px;height:420px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
-.has-photo .hz{left:165px;top:72px}
+.h-photo{position:absolute;left:-400px;top:-292px;width:800px;height:500px;object-fit:contain;filter:drop-shadow(0 36px 44px rgba(0,0,0,.6))}
+.has-photo .hz{left:262px;top:118px}
 
 /* liste */
 .list{position:absolute;left:880px;top:178px;width:950px}
@@ -68,15 +68,20 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
 .glint{position:absolute;top:-20px;bottom:-20px;left:0;width:64px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.8),rgba(255,255,255,0));transform:translateX(-140px) skewX(-20deg)}
 
 /* intro */
-.i-script{position:absolute;left:0;top:150px;width:1920px;text-align:center;font-family:'Kaushan Script';font-size:112px;line-height:1.3;color:var(--jaune);text-shadow:0 6px 0 rgba(0,0,0,.35)}
-.i-m1,.i-m2{position:absolute;left:0;width:1920px;text-align:center;overflow:hidden}
-.i-m1{top:300px}
-.i-m2{top:568px}
-.i-l1,.i-l2{display:inline-block;font-family:'Anton';font-size:220px;line-height:1.1;white-space:nowrap;text-transform:uppercase}
-.i-l1 span,.i-l2 span{display:inline-block}
-.i-band{position:absolute;top:574px;height:232px;background:var(--rouge);transform-origin:0 50%;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.i-band::after{content:'';position:absolute;left:0;right:0;bottom:-14px;height:8px;background:var(--jaune)}
-.i-pills{position:absolute;left:0;top:862px;width:1920px;text-align:center;font-family:'Barlow Condensed';font-weight:700;font-size:48px;letter-spacing:10px;text-transform:uppercase}
+.i-logo{position:absolute;left:540px;top:58px;width:840px;height:568px;transform-origin:50% 60%}
+.i-logo>*{position:absolute}
+.i-ani{left:235px;top:0;width:369px;height:291px;transform-origin:50% 85%}
+.i-ani img{display:block;width:100%}
+.i-mk{overflow:hidden}
+.i-mk img{display:block}
+.i-mk.b{left:242px;top:327px;width:351px;height:56px}
+.i-mk.c{left:19px;top:396px;width:798px;height:89px}
+.i-shine{position:absolute;inset:0;-webkit-mask-image:url(assets/logo-cousinerie.png);-webkit-mask-size:100% 100%;mask-image:url(assets/logo-cousinerie.png);mask-size:100% 100%}
+.i-shine i{position:absolute;top:0;bottom:0;left:0;width:130px;background:linear-gradient(90deg,rgba(255,199,44,0),rgba(255,214,90,.95),rgba(255,199,44,0));transform:translateX(-200px) skewX(-20deg)}
+.i-rub{left:0;top:500px;width:840px;height:68px}
+.i-bien{position:absolute;left:374px;top:760px;width:1172px;height:74px}
+.i-bien img{display:block}
+.i-pills{position:absolute;left:0;top:872px;width:1920px;text-align:center;font-family:'Barlow Condensed';font-weight:700;font-size:44px;letter-spacing:10px;text-transform:uppercase;color:var(--creme)}
 .i-pills b{color:var(--jaune);margin:0 26px}
 
 /* offres */
@@ -98,8 +103,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
 #wipe::before{left:0}
 #wipe::after{right:0}
 #chrome{position:absolute;inset:0;z-index:4;pointer-events:none}
-#brand{position:absolute;left:90px;top:36px;display:flex;align-items:center;gap:18px;font-family:'Anton';font-size:34px;letter-spacing:4px;text-transform:uppercase;white-space:nowrap}
-#brand i{display:block;width:14px;height:14px;background:var(--rouge);transform:rotate(45deg)}
+#brand{position:absolute;left:84px;top:20px;display:flex;align-items:center;gap:16px}
+#brand .b-ani{height:88px;display:block}
+#brand .b-txt{height:76px;display:block}
 #nav{position:absolute;left:760px;top:42px;display:flex;gap:36px;font-family:'Barlow Condensed';font-weight:700;font-size:28px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap}
 #nav span{color:rgba(247,239,226,.42)}
 #nav span.on{color:var(--jaune)}
@@ -119,7 +125,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
   <div id="slides"></div>
   <div id="wipe"></div>
   <div id="chrome">
-    <div id="brand"><i></i><span id="brand-txt"></span></div>
+    <div id="brand"><img class="b-ani" src="assets/logo-animaux.png" alt=""><img class="b-txt" src="assets/logo-texte.png" alt="Boucherie La Cousinerie"></div>
     <div id="nav"></div>
     <div id="navbar"></div>
     <svg id="halal" viewBox="0 0 158 158">
@@ -139,38 +145,38 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
    PRIX ET CONTENUS : c'est la seule partie à modifier.
    Prix en euros au kilo, écrits avec une virgule, entre apostrophes.
    duree = secondes d'affichage de l'écran.
-   Photo détourée facultative pour la vedette : photo:'photos/entrecote.png'
-   (PNG transparent posé à côté de ce fichier).
+   Photo de la vedette : photo:'photos/NOM.webp' (fichier détouré du
+   dossier src/photos, intégré au fichier final par build.py).
    ===================================================================== */
 const DATA = {
-  boutique: 'La Boucherie de Cousinerie',
+  boutique: 'Boucherie La Cousinerie',
   bandeau: 'Prix au kilo TTC',
-  defilant: ['Viande halal', 'Merguez maison', 'Cordon bleu fait maison', 'Brochettes prêtes à griller', 'Offres famille sur la volaille'],
+  defilant: ['Boucherie La Cousinerie', 'Viande halal', 'Merguez maison', 'Cordon bleu fait maison', 'Brochettes prêtes à griller', 'Offres famille sur la volaille'],
   ecrans: [
-    { type:'intro', duree:6, script:'Bienvenue à', ligne1:'La Boucherie', ligne2:'de Cousinerie', mots:['Viandes','Volailles','Fait maison'] },
+    { type:'intro', duree:6, mots:['Viandes','Volailles','Fait maison'] },
 
     { type:'liste', duree:10, menu:'Bœuf', titre:'Bœuf', script:'à griller',
-      vedette:{ nom:'Entrecôte', prix:'19,90' },
+      vedette:{ nom:'Entrecôte', prix:'19,90', photo:'photos/entrecote.webp' },
       produits:[ ['Filet de bœuf','34,90'], ['Côte de bœuf marinée','20,90'], ['Côte à l\'os','19,90'], ['Rumsteck','18,90'],
                  ['Merlan de bœuf','18,90'], ['Faux filet','17,90'], ['Bifteck extra','17,90'], ['Poire de bœuf','15,90'] ] },
 
     { type:'liste', duree:10, menu:'Bœuf', titre:'Bœuf', script:'à mijoter',
-      vedette:{ nom:'Viande hachée', prix:'13,90' },
+      vedette:{ nom:'Viande hachée', prix:'13,90', photo:'photos/hache.webp' },
       produits:[ ['Steak haché','18,90'], ['Émincé de bœuf','18,90'], ['Rôti de bœuf','17,90'], ['Paleron','15,90'],
                  ['Bourguignon','14,90'], ['Jarret avec os','12,90'], ['Plat de côte','12,90'], ['Queue de bœuf','12,90'] ] },
 
     { type:'liste', duree:10, menu:'Veau', titre:'Veau', script:'tendre et fondant',
-      vedette:{ nom:'Filet mignon', prix:'24,90' },
+      vedette:{ nom:'Filet mignon', prix:'24,90', photo:'photos/veau.webp' },
       produits:[ ['Foie de veau','20,99'], ['Rôti de veau','19,90'], ['Côte de veau','18,99'], ['Noix de veau','18,90'],
                  ['Jarret sans os','17,90'], ['Escalope de veau','13,90'], ['Blanquette','13,90'], ['Épaule de veau','13,90'] ] },
 
     { type:'liste', duree:10, menu:'Agneau', titre:'Agneau', script:'à rôtir ou mijoter',
-      vedette:{ nom:'Côtelettes', prix:'18,90' },
+      vedette:{ nom:'Côtelettes', prix:'18,90', photo:'photos/agneau.webp' },
       produits:[ ['Souris d\'agneau','19,90'], ['Tranches marinées','19,90'], ['Gigot entier','18,90'], ['Tranche de gigot','18,90'],
                  ['Épaule d\'agneau','17,90'], ['Collier d\'agneau','15,99'], ['Côte filet','13,90'], ['Poitrine d\'agneau','12,90'] ] },
 
     { type:'liste', duree:10, menu:'Volaille', titre:'Volaille', script:'à petits prix',
-      vedette:{ nom:'Poulet PAC', prix:'4,75', detail:'prêt à cuire' },
+      vedette:{ nom:'Poulet PAC', prix:'4,75', detail:'prêt à cuire', photo:'photos/poulet.webp' },
       produits:[ ['Rôti de dinde','12,90'], ['Escalope de dinde','11,90'], ['Filet de poulet','10,90'], ['Lapin','10,90'],
                  ['Poulet fermier','8,90'], ['Pilons de poulet','4,90'], ['Ailes de poulet','4,90'], ['Cuisses de poulet','4,75'] ] },
 
@@ -180,12 +186,12 @@ const DATA = {
                { qte:'3', quoi:'poulets prêts à cuire', soit:'soit 7,00 € le poulet', prix:'21' } ] },
 
     { type:'liste', duree:10, menu:'Grillades', titre:'Grillades', script:'brochettes et marinades',
-      vedette:{ nom:'Filet de poulet', prix:'13,90', detail:'mariné' },
+      vedette:{ nom:'Filet de poulet', prix:'13,90', detail:'mariné', photo:'photos/grillades.webp' },
       produits:[ ['Brochette d\'agneau','22,90'], ['Brochette de veau','20,90'], ['Brochette de bœuf','19,90'], ['Brochette de poulet','15,90'],
                  ['Émincé de poulet mariné','13,90'], ['Ailes marinées','9,90'], ['Pilons marinés','9,90'], ['Cuisses marinées','9,90'] ] },
 
     { type:'liste', duree:10, menu:'Maison', titre:'Fait maison', script:'nos préparations',
-      vedette:{ nom:'Merguez', prix:'11,90', detail:'douce ou piquante' },
+      vedette:{ nom:'Merguez', prix:'11,90', detail:'douce ou piquante', photo:'photos/merguez.webp' },
       produits:[ ['Filet américain','18,90'], ['Cordon bleu','17,90'], ['Paupiette de veau','15,90'], ['Kefta','14,90'],
                  ['Saucisse de poulet','13,90'], ['Saucisse de veau','13,90'], ['Paupiette de volaille','13,90'], ['Saucisse à l\'échalote','11,90'] ] }
   ]
@@ -251,10 +257,13 @@ function buildListe(s){
 }
 function buildIntro(s){
   const d=s.d,r=s.root;
-  r.innerHTML='<div class="i-script">'+esc(d.script)+'</div><div class="i-m1"><div class="i-l1">'+letters(d.ligne1)+'</div></div>'+
-    '<div class="i-band"></div><div class="i-m2"><div class="i-l2">'+letters(d.ligne2)+'</div></div>'+
+  r.innerHTML='<div class="i-logo"><div class="i-ani"><img src="assets/logo-animaux.png" alt=""></div>'+
+    '<div class="i-mk b"><img src="assets/logo-boucherie.png" alt=""></div>'+
+    '<div class="i-mk c"><img src="assets/logo-cousinerie.png" alt=""><div class="i-shine"><i></i></div></div>'+
+    '<img class="i-rub" src="assets/logo-ruban.png" alt=""></div>'+
+    '<div class="i-bien"><img src="assets/bienvenue.png" alt="vous souhaite la bienvenue"></div>'+
     '<div class="i-pills">'+d.mots.map(esc).join('<b>•</b>')+'</div>';
-  s.e={script:$('.i-script',r),m1:$('.i-m1',r),m2:$('.i-m2',r),l1:$('.i-l1',r),l2:$('.i-l2',r),L1:$$('.i-l1 span',r),L2:$$('.i-l2 span',r),band:$('.i-band',r),pills:$('.i-pills',r)};
+  s.e={logo:$('.i-logo',r),ani:$('.i-ani',r),b:$('.i-mk.b img',r),c:$('.i-mk.c img',r),shine:$('.i-shine i',r),rub:$('.i-rub',r),bien:$('.i-bien',r),pills:$('.i-pills',r)};
 }
 function buildOffres(s){
   const d=s.d,r=s.root;
@@ -267,7 +276,6 @@ function buildOffres(s){
 }
 
 /* habillage */
-$('#brand-txt').textContent=DATA.boutique;
 $('#band-label').textContent=DATA.bandeau;
 const nav=$('#nav');nav.innerHTML=menus.map(m=>'<span>'+esc(m)+'</span>').join('');
 const navItems=$$('span',nav), navbar=$('#navbar'), prog=$('#prog i'), ticker=$('#ticker'), brand=$('#brand'), glow=$('#glow'), grain=$('#grain');
@@ -289,13 +297,11 @@ function measure(){
       fitFont(e.script,600,80,52);
       const sw=e.script.offsetWidth;
       e.script.style.left=clamp(90+tw-sw*0.5,110,826-sw)+'px';
-      e.script.style.top=(118+th*0.88)+'px';
+      e.script.style.top=(118+th*0.95)+'px';
       fitFont(e.name,330,62,36);
       e.names.forEach(n=>fitFont(n,620,54,38));
       e.cols.forEach((c,j)=>{c._lh=c.parentNode.offsetHeight;const dd=+c.parentNode.dataset.d;c._a=(j*3+1)%10;c._b=10+dd;});
     } else if(d.type==='intro'){
-      fitFont(e.l1,1720,220,120);fitFont(e.l2,1600,220,120);
-      const w=e.l2.offsetWidth+170;e.band.style.width=w+'px';e.band.style.left=((W-w)/2)+'px';
     } else {
       fitFont(e.title,1560,170,110);
     }
@@ -322,13 +328,13 @@ function animListe(s,lt,t){
   e.tmask.style.opacity=1-X;
   const ps=eOut(seg(lt,.6,1.35));e.script.style.clipPath='inset(-40% '+(100-ps*100).toFixed(2)+'% -40% -8%)';e.script.style.opacity=1-X;
   const pd=eBack(seg(lt,.3,1.15)),pulse=bump(lt,4.6,.7)+bump(lt,7.7,.7);
-  e.hz.style.transform='scale('+(pd*(1+.05*pulse)*(1-.12*X)*(e.photo&&e.photo.isConnected?.64:1)).toFixed(4)+')';e.hz.style.opacity=(1-X).toFixed(3);
+  e.hz.style.transform='scale('+(pd*(1+.05*pulse)*(1-.12*X)*(e.photo&&e.photo.isConnected?.6:1)).toFixed(4)+')';e.hz.style.opacity=(1-X).toFixed(3);
   e.ring.style.transform='rotate('+((t/LOOP)*360*4).toFixed(2)+'deg)';e.ring.style.opacity=seg(lt,.7,1.4).toFixed(3);
   const pn=eOut(seg(lt,.75,1.4));e.name.style.transform='translateY('+((1-pn)*115).toFixed(2)+'%)';
   e.cols.forEach((c,j)=>{const a=.72+j*.09,p=eOut(seg(lt,a,a+.85));c.style.transform='translate(-50%,'+(-lerp(c._a,c._b,p)*c._lh).toFixed(1)+'px)';c.parentNode.style.opacity=seg(lt,a,a+.08).toFixed(3);});
   e.unit.style.opacity=seg(lt,1.45,1.85).toFixed(3);e.dc.forEach(c=>c.style.opacity=seg(lt,.72,.9).toFixed(3));
   if(e.detail){const p=eOut(seg(lt,1.7,2.3));e.detail.style.opacity=p;e.detail.style.transform='translateY('+((1-p)*24).toFixed(1)+'px)';}
-  if(e.photo){const p=eOut(seg(lt,.25,1.1));e.photo.style.opacity=p*(1-X);e.photo.style.transform='translateY('+((1-p)*60).toFixed(1)+'px) scale('+(.92+.08*p+.012*Math.sin(lt*1.3)).toFixed(4)+')';}
+  if(e.photo){const p=eOut(seg(lt,.25,1.1));e.photo.style.opacity=p*(1-X);e.photo.style.transform='translateX('+((1-p)*-120).toFixed(1)+'px) scale('+(.9+.1*p+.035*lt/D).toFixed(4)+')';}
   e.rows.forEach((R,i)=>{
     const p=eOut(seg(lt,.45+i*.085,1.2+i*.085)),xe=eIn(seg(lt,D-.8+i*.035,D-.38+i*.035));
     R.style.transform='translateX('+((1-p)*150-xe*90).toFixed(1)+'px)';R.style.opacity=Math.min(p,1-xe).toFixed(3);
@@ -339,14 +345,18 @@ function animListe(s,lt,t){
 }
 function animIntro(s,lt){
   const e=s.e,D=s.dur,X=exitP(lt,D);
-  const ps=eOut(seg(lt,.35,1.15));e.script.style.clipPath='inset(-40% '+(100-ps*100).toFixed(2)+'% -40% -2%)';e.script.style.opacity=1-X;
-  e.L1.forEach((L,i)=>{const p=eOut(seg(lt,.45+i*.045,1.15+i*.045));L.style.transform='translateY('+((1-p)*112).toFixed(2)+'%)';});
-  const pb=eOut(seg(lt,1.0,1.65)),pulse=bump(lt,3.6,.6);
-  e.band.style.transform='skewX(-8deg) scaleX('+pb.toFixed(4)+') scaleY('+(1+.03*pulse).toFixed(4)+')';
-  e.L2.forEach((L,i)=>{const p=eOut(seg(lt,1.25+i*.04,1.95+i*.04));L.style.transform='translateY('+((1-p)*112).toFixed(2)+'%)';});
-  const pp=eOut(seg(lt,2.1,2.8));e.pills.style.opacity=(pp*(1-X)).toFixed(3);e.pills.style.transform='translateY('+((1-pp)*34).toFixed(1)+'px)';
-  [e.m1,e.m2,e.band].forEach(x=>x.style.opacity=(1-X).toFixed(3));
-  e.m1.style.transform=e.m2.style.transform='scale('+(1+.03*lt/D).toFixed(4)+')';
+  const pa=eBack(seg(lt,.15,.95));e.ani.style.opacity=seg(lt,.15,.45).toFixed(3);
+  e.ani.style.transform='translateY('+((1-pa)*50).toFixed(1)+'px) scale('+(.6+.4*pa+.03*bump(lt,3.4,.6)).toFixed(4)+')';
+  e.b.style.transform='translateY('+((1-eOut(seg(lt,.6,1.2)))*110).toFixed(2)+'%)';
+  e.c.style.transform='translateY('+((1-eOut(seg(lt,.75,1.4)))*110).toFixed(2)+'%)';
+  const pr=eOut(seg(lt,1.0,1.65)),q=(50-50*pr).toFixed(2);
+  e.rub.style.clipPath='inset(-5% '+q+'% -5% '+q+'%)';e.rub.style.transform='scaleY('+(1+.08*bump(lt,3.6,.5)).toFixed(4)+')';
+  let g=sweep(lt,2.4,.8);if(g===null)g=sweep(lt,4.4,.8);
+  e.shine.style.transform='translateX('+(g===null?-200:lerp(-160,900,eIO(g))).toFixed(1)+'px) skewX(-20deg)';
+  const pw=eOut(seg(lt,1.55,2.45));e.bien.style.clipPath='inset(-20% '+(100-pw*100).toFixed(2)+'% -20% 0)';
+  e.bien.style.transform='translateY('+((1-pw)*14).toFixed(1)+'px)';e.bien.style.opacity=(1-X).toFixed(3);
+  const pp=eOut(seg(lt,2.2,2.9));e.pills.style.opacity=(pp*(1-X)).toFixed(3);e.pills.style.transform='translateY('+((1-pp)*34).toFixed(1)+'px)';
+  e.logo.style.opacity=(1-X).toFixed(3);e.logo.style.transform='scale('+(1+.025*lt/D-.06*X).toFixed(4)+')';
 }
 const ROT=[-3,1.5,-2];
 function animOffres(s,lt,t){
