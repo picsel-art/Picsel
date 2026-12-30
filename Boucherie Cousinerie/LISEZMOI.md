@@ -50,9 +50,8 @@ Les prix affichés viennent de la balance BMS (photos du 23/12/2026), pas des an
 
 * Steak haché 14,90 · Côte filet d'agneau 18,90 · Saucisse à l'échalote 13,90 · Faux filet 19,90 · Escalope de veau 18,90 · Collier de veau 12,90 (ajouté).
 * Bourguignon confirmé à 14,90.
-* Offres volaille : 3 kg de cuisses 12 €, 3 kg de pilons 12 €, 3 kg de filet de poulet 25 €, 3 poulets PAC 20 €.
+* Offres volaille : 3 kg de cuisses 12 €, 3 kg de pilons 12 € (confirmé), 3 kg de filet de poulet 25 €, 3 poulets PAC 20 €.
 * Offres viande : 3 kg de viande hachée 38,70 €, 3 kg de collier de veau 36 €, 3 kg d'épaule de veau 39 €, 3 kg de jarret avec os 33 €.
-* À confirmer : pilons 3 kg, le message disait « 2 € », lu 12 €.
 
 ## Non affichés
 
