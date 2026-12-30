@@ -1,6 +1,6 @@
 # Écran des prix · Boucherie La Cousinerie
 
-Boucle animée de 84 secondes pour l'écran du magasin : accueil avec le logo, bœuf à griller, bœuf à mijoter, veau, agneau, volaille, offres famille, grillades, fait maison.
+Boucle animée de 92 secondes pour l'écran du magasin : accueil avec le logo, bœuf à griller, bœuf à mijoter, veau, agneau, volaille, offres volaille, offres viande (colis de 3 kg), grillades, fait maison.
 
 ## Fichiers
 
@@ -38,7 +38,6 @@ Les prix affichés viennent de la balance BMS (photos du 23/12/2026), pas des an
 | Filet de bœuf | 32,90 | 34,90 |
 | Rumsteck | 17,90 | 18,90 |
 | Foie de bœuf | 7,90 | 6,90 |
-| Escalope de veau | 18,90 | 13,90 |
 | Foie de veau | 18,90 | 20,99 |
 | Souris d'agneau | 18,90 | 19,90 |
 | Côtelettes d'agneau | 17,90 | 18,90 |
@@ -47,10 +46,13 @@ Les prix affichés viennent de la balance BMS (photos du 23/12/2026), pas des an
 | Tranches d'agneau marinées | 18,90 | 19,90 |
 | Escalope de dinde | 11,99 | 11,90 |
 
-## Points confirmés par le client
+## Mise à jour des prix du client (30/12/2026)
 
-* Bourguignon : 14,90 € le kilo.
-* Offres famille toujours valables : 3 kg de cuisses 12 €, 3 kg de pilons 13 €, 3 poulets PAC 21 €.
+* Steak haché 14,90 · Côte filet d'agneau 18,90 · Saucisse à l'échalote 13,90 · Faux filet 19,90 · Escalope de veau 18,90 · Collier de veau 12,90 (ajouté).
+* Bourguignon confirmé à 14,90.
+* Offres volaille : 3 kg de cuisses 12 €, 3 kg de pilons 12 €, 3 kg de filet de poulet 25 €, 3 poulets PAC 20 €.
+* Offres viande : 3 kg de viande hachée 38,70 €, 3 kg de collier de veau 36 €, 3 kg d'épaule de veau 39 €, 3 kg de jarret avec os 33 €.
+* À confirmer : pilons 3 kg, le message disait « 2 € », lu 12 €.
 
 ## Non affichés
 

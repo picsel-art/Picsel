@@ -85,7 +85,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
 .i-pills b{color:var(--jaune);margin:0 26px}
 
 /* offres */
-.o-script{position:absolute;left:96px;top:100px;font-family:'Kaushan Script';font-size:84px;line-height:1.3;color:var(--jaune);white-space:nowrap;transform:rotate(-4deg);transform-origin:0 50%;text-shadow:0 5px 0 rgba(0,0,0,.35);padding:0 10px}
+.o-script{position:absolute;left:96px;top:110px;font-family:'Kaushan Script';font-size:84px;line-height:1.3;color:var(--jaune);white-space:nowrap;transform:rotate(-4deg);transform-origin:0 50%;text-shadow:0 5px 0 rgba(0,0,0,.35);padding:0 10px}
 .tmask.o{top:178px}
 .tmask.o .title{font-size:170px}
 .card{position:absolute;top:500px;width:520px;height:430px;background:var(--creme);border-radius:24px;color:var(--noir);padding:40px 44px;box-shadow:0 34px 70px rgba(0,0,0,.45)}
@@ -95,7 +95,13 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
 .burst{position:absolute;right:-62px;top:-100px;width:232px;height:232px}
 .burst svg{position:absolute;inset:0;width:100%;height:100%}
 .bp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Anton';font-size:92px;line-height:1;color:var(--noir)}
-.bp small{font-size:56px;margin-left:6px;margin-top:-20px}
+.bpv{display:inline-flex;align-items:flex-start;white-space:nowrap}
+.bp small{font-size:.6em;margin-left:5px;margin-top:-.04em}
+.card.n4{width:400px;padding:36px 36px}
+.card.n4 .c-qty{font-size:124px}
+.card.n4 .c-what{font-size:46px;max-width:330px}
+.card.n4 .c-unit{left:36px;font-size:32px}
+.card.n4 .burst{width:190px;height:190px;right:-70px;top:-122px}
 
 /* habillage fixe */
 #wipe{position:absolute;left:0;top:0;width:2600px;height:1080px;background:var(--rouge);z-index:3;visibility:hidden}
@@ -151,39 +157,46 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
 const DATA = {
   boutique: 'Boucherie La Cousinerie',
   bandeau: 'Prix au kilo TTC',
-  defilant: ['Boucherie La Cousinerie', 'Viande halal', 'Merguez maison', 'Cordon bleu fait maison', 'Brochettes prêtes à griller', 'Offres famille sur la volaille'],
+  defilant: ['Boucherie La Cousinerie', 'Viande halal', 'Merguez maison', 'Cordon bleu fait maison', 'Brochettes prêtes à griller', 'Offres famille en 3 kg'],
   ecrans: [
     { type:'intro', duree:6, mots:['Viandes','Volailles','Fait maison'] },
 
     { type:'liste', duree:10, menu:'Bœuf', titre:'Bœuf', script:'à griller',
       vedette:{ nom:'Entrecôte', prix:'19,90', photo:'photos/entrecote.webp' },
-      produits:[ ['Filet de bœuf','34,90'], ['Côte de bœuf marinée','20,90'], ['Côte à l\'os','19,90'], ['Rumsteck','18,90'],
-                 ['Merlan de bœuf','18,90'], ['Faux filet','17,90'], ['Bifteck extra','17,90'], ['Poire de bœuf','15,90'] ] },
+      produits:[ ['Filet de bœuf','34,90'], ['Côte de bœuf marinée','20,90'], ['Côte à l\'os','19,90'], ['Faux filet','19,90'],
+                 ['Rumsteck','18,90'], ['Merlan de bœuf','18,90'], ['Bifteck extra','17,90'], ['Poire de bœuf','15,90'] ] },
 
     { type:'liste', duree:10, menu:'Bœuf', titre:'Bœuf', script:'à mijoter',
       vedette:{ nom:'Viande hachée', prix:'13,90', photo:'photos/hache.webp' },
-      produits:[ ['Steak haché','18,90'], ['Émincé de bœuf','18,90'], ['Rôti de bœuf','17,90'], ['Paleron','15,90'],
-                 ['Bourguignon','14,90'], ['Jarret avec os','12,90'], ['Plat de côte','12,90'], ['Queue de bœuf','12,90'] ] },
+      produits:[ ['Émincé de bœuf','18,90'], ['Rôti de bœuf','17,90'], ['Paleron','15,90'], ['Bourguignon','14,90'],
+                 ['Steak haché','14,90'], ['Jarret avec os','12,90'], ['Plat de côte','12,90'], ['Queue de bœuf','12,90'] ] },
 
     { type:'liste', duree:10, menu:'Veau', titre:'Veau', script:'tendre et fondant',
       vedette:{ nom:'Filet mignon', prix:'24,90', photo:'photos/veau.webp' },
-      produits:[ ['Foie de veau','20,99'], ['Rôti de veau','19,90'], ['Côte de veau','18,99'], ['Noix de veau','18,90'],
-                 ['Jarret sans os','17,90'], ['Escalope de veau','13,90'], ['Blanquette','13,90'], ['Épaule de veau','13,90'] ] },
+      produits:[ ['Foie de veau','20,99'], ['Rôti de veau','19,90'], ['Côte de veau','18,99'], ['Noix de veau','18,90'], ['Escalope de veau','18,90'],
+                 ['Jarret sans os','17,90'], ['Blanquette','13,90'], ['Épaule de veau','13,90'], ['Collier de veau','12,90'] ] },
 
     { type:'liste', duree:10, menu:'Agneau', titre:'Agneau', script:'à rôtir ou mijoter',
       vedette:{ nom:'Côtelettes', prix:'18,90', photo:'photos/agneau.webp' },
       produits:[ ['Souris d\'agneau','19,90'], ['Tranches marinées','19,90'], ['Gigot entier','18,90'], ['Tranche de gigot','18,90'],
-                 ['Épaule d\'agneau','17,90'], ['Collier d\'agneau','15,99'], ['Côte filet','13,90'], ['Poitrine d\'agneau','12,90'] ] },
+                 ['Côte filet','18,90'], ['Épaule d\'agneau','17,90'], ['Collier d\'agneau','15,99'], ['Poitrine d\'agneau','12,90'] ] },
 
     { type:'liste', duree:10, menu:'Volaille', titre:'Volaille', script:'à petits prix',
       vedette:{ nom:'Poulet PAC', prix:'4,75', detail:'prêt à cuire', photo:'photos/poulet.webp' },
       produits:[ ['Rôti de dinde','12,90'], ['Escalope de dinde','11,90'], ['Filet de poulet','10,90'], ['Lapin','10,90'],
                  ['Poulet fermier','8,90'], ['Pilons de poulet','4,90'], ['Ailes de poulet','4,90'], ['Cuisses de poulet','4,75'] ] },
 
-    { type:'offres', duree:8, menu:'Offres', titre:'Offres famille', script:'les bons plans', fond:'Promo',
+    { type:'offres', duree:8, menu:'Offres', titre:'Offres volaille', script:'les bons plans', fond:'Promo',
       offres:[ { qte:'3 kg', quoi:'de cuisses de poulet', soit:'soit 4,00 € le kg', prix:'12' },
-               { qte:'3 kg', quoi:'de pilons de poulet', soit:'soit 4,33 € le kg', prix:'13' },
-               { qte:'3', quoi:'poulets prêts à cuire', soit:'soit 7,00 € le poulet', prix:'21' } ] },
+               { qte:'3 kg', quoi:'de pilons de poulet', soit:'soit 4,00 € le kg', prix:'12' },
+               { qte:'3 kg', quoi:'de filet de poulet', soit:'soit 8,33 € le kg', prix:'25' },
+               { qte:'3', quoi:'poulets prêts à cuire', soit:'soit 6,67 € le poulet', prix:'20' } ] },
+
+    { type:'offres', duree:8, menu:'Offres', titre:'Offres viande', script:'les colis de 3 kg', fond:'Promo',
+      offres:[ { qte:'3 kg', quoi:'de viande hachée', soit:'soit 12,90 € le kg', prix:'38,70' },
+               { qte:'3 kg', quoi:'de collier de veau', soit:'soit 12,00 € le kg', prix:'36' },
+               { qte:'3 kg', quoi:'d\'épaule de veau', soit:'soit 13,00 € le kg', prix:'39' },
+               { qte:'3 kg', quoi:'de jarret avec os', soit:'soit 11,00 € le kg', prix:'33' } ] },
 
     { type:'liste', duree:10, menu:'Grillades', titre:'Grillades', script:'brochettes et marinades',
       vedette:{ nom:'Filet de poulet', prix:'13,90', detail:'mariné', photo:'photos/grillades.webp' },
@@ -193,7 +206,7 @@ const DATA = {
     { type:'liste', duree:10, menu:'Maison', titre:'Fait maison', script:'nos préparations',
       vedette:{ nom:'Merguez', prix:'11,90', detail:'douce ou piquante', photo:'photos/merguez.webp' },
       produits:[ ['Filet américain','18,90'], ['Cordon bleu','17,90'], ['Paupiette de veau','15,90'], ['Kefta','14,90'],
-                 ['Saucisse de poulet','13,90'], ['Saucisse de veau','13,90'], ['Paupiette de volaille','13,90'], ['Saucisse à l\'échalote','11,90'] ] }
+                 ['Saucisse de poulet','13,90'], ['Saucisse de veau','13,90'], ['Paupiette de volaille','13,90'], ['Saucisse à l\'échalote','13,90'] ] }
   ]
 };
 </script>
@@ -248,7 +261,7 @@ function buildListe(s){
        '<div class="h-price">'+digits(v.prix)+'<div class="h-unit"><b>€</b><small>/kg</small></div></div>'+
        (v.detail?'<div class="h-detail">'+esc(v.detail)+'</div>':'')+
      '</div></div></div>'+
-   '<div class="list">'+d.produits.map((p,i)=>'<div class="row" style="top:'+(i*95)+'px"><div class="r-name">'+esc(p[0])+'</div><div class="r-lead"></div>'+
+   '<div class="list">'+d.produits.map((p,i)=>'<div class="row" style="top:'+(i*Math.min(95,706/Math.max(1,d.produits.length-1))).toFixed(1)+'px"><div class="r-name">'+esc(p[0])+'</div><div class="r-lead"></div>'+
      '<div class="r-tag"><span class="r-price">'+esc(p[1])+'</span><span class="r-unit"><b>€</b><small>/kg</small></span><i class="glint"></i></div></div>').join('')+'</div>';
   s.e={bgword:$('.bgword',r),tmask:$('.tmask',r),title:$('.title',r),L:$$('.title span',r),script:$('.script',r),hz:$('.hz',r),ring:$('.ring',r),
     name:$('.h-name',r),cols:$$('.dg-col',r),dc:$$('.h-price .dc',r),unit:$('.h-unit',r),detail:$('.h-detail',r),photo:$('.h-photo',r),
@@ -269,10 +282,10 @@ function buildOffres(s){
   const d=s.d,r=s.root;
   r.innerHTML='<div class="bgword" style="left:520px;top:380px">'+esc(d.fond||'')+'</div>'+
     '<div class="o-script">'+esc(d.script)+'</div><div class="tmask o"><div class="title">'+letters(d.titre)+'</div></div>'+
-    d.offres.map((o,i)=>'<div class="card" style="left:'+(110+i*590)+'px"><div class="c-qty">'+esc(o.qte)+'</div><div class="c-what">'+esc(o.quoi)+'</div>'+
-      '<div class="c-unit">'+esc(o.soit)+'</div><div class="burst">'+star()+'<div class="bp">'+esc(o.prix)+'<small>€</small></div></div></div>').join('');
+    d.offres.map((o,i)=>'<div class="card n'+d.offres.length+'" style="left:'+(d.offres.length>3?90+i*447:110+i*590)+'px"><div class="c-qty">'+esc(o.qte)+'</div><div class="c-what">'+esc(o.quoi)+'</div>'+
+      '<div class="c-unit">'+esc(o.soit)+'</div><div class="burst">'+star()+'<div class="bp"><span class="bpv">'+esc(o.prix)+'<small>€</small></span></div></div></div>').join('');
   s.e={bgword:$('.bgword',r),title:$('.title',r),L:$$('.title span',r),script:$('.o-script',r),cards:$$('.card',r),bursts:$$('.burst',r)};
-  s.e.stars=s.e.bursts.map(b=>$('svg',b));s.e.bps=s.e.bursts.map(b=>$('.bp',b));
+  s.e.stars=s.e.bursts.map(b=>$('svg',b));s.e.bps=s.e.bursts.map(b=>$('.bp',b));s.e.bpv=s.e.bursts.map(b=>$('.bpv',b));
 }
 
 /* habillage */
@@ -304,6 +317,7 @@ function measure(){
     } else if(d.type==='intro'){
     } else {
       fitFont(e.title,1560,170,110);
+      e.bpv.forEach(v=>fitFont(v,v.parentNode.offsetWidth*.72,92,48));
     }
   });
   tickU=ticker.firstChild.offsetWidth;tickN=Math.max(1,Math.round(LOOP*72/tickU));
@@ -358,7 +372,7 @@ function animIntro(s,lt){
   const pp=eOut(seg(lt,2.2,2.9));e.pills.style.opacity=(pp*(1-X)).toFixed(3);e.pills.style.transform='translateY('+((1-pp)*34).toFixed(1)+'px)';
   e.logo.style.opacity=(1-X).toFixed(3);e.logo.style.transform='scale('+(1+.025*lt/D-.06*X).toFixed(4)+')';
 }
-const ROT=[-3,1.5,-2];
+const ROT=[-3,1.5,-2,2.5];
 function animOffres(s,lt,t){
   const e=s.e,D=s.dur,X=exitP(lt,D);
   e.bgword.style.transform='translateX('+lerp(120,-120,lt/D).toFixed(1)+'px)';
